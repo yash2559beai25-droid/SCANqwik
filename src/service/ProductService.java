@@ -136,19 +136,19 @@ public class ProductService {
         }
         product.setProductId(id);
         product.setName(StringTools.displayName(product.getName()));
-        catalog.put(id, product);
+        DataStore.getInstance().saveProduct(product);
         rebuildIndexes();
     }
 
     public void updateProduct(Product product) throws ProductNotFoundException {
         searchById(product.getProductId());
-        catalog.put(product.getProductId(), product);
+        DataStore.getInstance().updateProduct(product);
         rebuildIndexes();
     }
 
     public void deleteProduct(String productId) throws ProductNotFoundException {
         Product existing = searchById(productId);
-        catalog.remove(existing.getProductId());
+        DataStore.getInstance().deleteProduct(existing.getProductId());
         recentlyScanned.remove(existing.getProductId());
         rebuildIndexes();
     }

@@ -29,7 +29,7 @@ import java.util.Scanner;
 import java.util.TreeMap;
 
 /**
- * SCANqwik console entry point. Core Java only — no JDBC, no SQL.
+ * SCANqwik console entry point. Core Java + JDBC (MySQL 8.0).
  */
 public class Main {
 

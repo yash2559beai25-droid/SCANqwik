@@ -1,0 +1,6 @@
+/out/
+/bin/
+/.idea/
+*.class
+/lib/*.jar
+!/lib/README.txt

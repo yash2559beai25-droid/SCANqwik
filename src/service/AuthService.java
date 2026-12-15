@@ -54,7 +54,7 @@ public class AuthService {
     }
 
     public User loginAsAdmin(String username, String password) throws InvalidLoginException {
-        User user = login(username, password); // exception propagates if login fails
+        User user = login(username, password); 
         if (!"ADMIN".equals(user.getRole())) {
             throw new InvalidLoginException("This account is not an administrator.");
         }

@@ -8,11 +8,7 @@ import utility.AppLog;
 
 import java.util.List;
 
-/**
- * Shared stock updates.
- * synchronized method + synchronized block (intrinsic lock) stop two checkouts
- * from selling the same last unit (race condition on the critical section).
- */
+
 public class InventoryService {
 
     private final DataStore store = DataStore.getInstance();
@@ -29,7 +25,7 @@ public class InventoryService {
         }
     }
 
-    public boolean tryDeductOne(String productId) {
+    public boolean tryDeductOne(String productId) { // dedeuct only one duting scanning
         synchronized (store.getInventoryLock()) { // different intrinsic lock
             return decrease(productId, 1);
         }
@@ -46,6 +42,7 @@ public class InventoryService {
             return false;
         }
         product.setStock(stock - quantity); // single write: atomic enough under the lock
+        store.updateProductStock(productId, product.getStock());
         AppLog.info("Deducted " + quantity + " of " + productId + ", left " + product.getStock());
         return true;
     }
